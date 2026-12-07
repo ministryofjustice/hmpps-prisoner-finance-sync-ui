@@ -11,8 +11,8 @@ export default class PrisonerFinanceApiClient extends RestClient {
     super('prisonerFinanceApi', config.apis.prisonerFinanceApi, logger, authenticationClient)
   }
 
-  async getPrisonerTransactionsByPrisonNumber({
-    prisonNumber,
+  async getAccountTransactionsByReference({
+    accountReference,
     subAccountReference,
     page = '1',
     startDate,
@@ -20,7 +20,7 @@ export default class PrisonerFinanceApiClient extends RestClient {
     debit,
     credit,
   }: {
-    prisonNumber: string
+    accountReference: string
     subAccountReference?: string
     page: string
     startDate?: string
@@ -30,7 +30,7 @@ export default class PrisonerFinanceApiClient extends RestClient {
   }): Promise<Page<PrisonerTransactionResponse>> {
     return this.get(
       {
-        path: `/prisoners/${prisonNumber}/money/transactions`,
+        path: `/accounts/${accountReference}/money/transactions`,
         query: {
           ...(startDate && { startDate: datePickerToISODate(startDate) }),
           ...(endDate && { endDate: datePickerToISODate(endDate) }),

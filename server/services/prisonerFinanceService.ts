@@ -5,8 +5,8 @@ import { PrisonerTransactionResponse } from '../interfaces/prisonerTransactionRe
 export default class PrisonerFinanceService {
   constructor(private readonly prisonerFinanceApiClient: PrisonerFinanceApiClient) {}
 
-  getPrisonerTransactionsByPrisonNumber({
-    prisonNumber,
+  getAccountTransactionsByReference({
+    accountReference,
     subAccountReference,
     page = '1',
     startDate,
@@ -14,7 +14,7 @@ export default class PrisonerFinanceService {
     debit,
     credit,
   }: {
-    prisonNumber: string
+    accountReference: string
     subAccountReference?: string
     page: string
     startDate?: string
@@ -22,8 +22,8 @@ export default class PrisonerFinanceService {
     debit?: string
     credit?: string
   }): Promise<Page<PrisonerTransactionResponse>> {
-    return this.prisonerFinanceApiClient.getPrisonerTransactionsByPrisonNumber({
-      prisonNumber,
+    return this.prisonerFinanceApiClient.getAccountTransactionsByReference({
+      accountReference,
       subAccountReference,
       startDate,
       endDate,
