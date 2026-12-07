@@ -65,8 +65,8 @@ class PrisonerController {
     })
 
     const subAccount = req.path.split('/').slice(-1)[0]
-    const transactionPage = await this.services.prisonerFinanceService.getPrisonerTransactionsByPrisonNumber({
-      prisonNumber,
+    const transactionPage = await this.services.prisonerFinanceService.getAccountTransactionsByReference({
+      accountReference: prisonNumber,
       subAccountReference: subAccount,
       page: '1',
       startDate: null,
